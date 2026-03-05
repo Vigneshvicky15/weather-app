@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom utilities and variables for glassmorphism and animations */
+:root{
+  --glass-bg: rgba(255,255,255,0.08);
+  --glass-border: rgba(255,255,255,0.12);
+}
+
+@layer components{
+  .glass {
+    background: linear-gradient(135deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+    border: 1px solid rgba(255,255,255,0.08);
+    -webkit-backdrop-filter: blur(8px) saturate(120%);
+    backdrop-filter: blur(8px) saturate(120%);
+  }
+  .card-hover:hover{ transform: translateY(-6px) scale(1.01); }
+}
+
+@layer utilities{
+  .fade-in { animation: fadeIn .45s ease forwards }
+  @keyframes fadeIn { from { opacity:0; transform: translateY(6px) } to { opacity:1; transform: translateY(0)} }
+  
+  .animate-fade-in { animation: fadeInSmooth 0.6s ease-out forwards }
+  @keyframes fadeInSmooth {
+    from { opacity: 0; transform: translateY(12px) }
+    to { opacity: 1; transform: translateY(0) }
+  }
+  
+  .animate-shake { animation: shake 0.5s ease-in-out }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0) }
+    25% { transform: translateX(-8px) }
+    75% { transform: translateX(8px) }
+  }
+}
+
+/* Loader and base tweaks */
+.loader{ 
+  width: 48px; 
+  height: 48px; 
+  border-radius: 50%; 
+  border: 6px solid rgba(255, 255, 255, 0.1); 
+  border-top-color: #60A5FA; 
+  animation: spin 1s linear infinite;
+  box-shadow: 0 0 20px rgba(96, 165, 250, 0.3);
+}
+
+@keyframes spin { 
+  to { transform: rotate(360deg) } 
+}
+
+body { 
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  letter-spacing: 0.5px;
+}
+
+/* Smooth color transitions */
+.dark {
+  color-scheme: dark;
+}
+
+/* Enhanced focus states for accessibility */
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid rgba(96, 165, 250, 0.5);
+  outline-offset: 2px;
+}
+
+/* Responsive tweaks */
+@media (max-width: 640px) { 
+  .container { padding: 12px } 
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
